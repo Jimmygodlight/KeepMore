@@ -1,8 +1,8 @@
-<p align="center"><img src="assets/banners/hero.svg" alt="Budget and Runway Tracker: know your runway, keep more of your pay" width="100%"></p>
+<p align="center"><img src="assets/banners/hero.svg" alt="KeepMore: know your runway, keep more of your pay" width="100%"></p>
 
 <p align="center">
-  <a href="https://jimmygodlight.github.io/VibeCode/"><img src="https://img.shields.io/badge/Live_demo-Open_the_tracker-0F7B6C?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Live demo"></a>
-  <a href="https://github.com/Jimmygodlight/VibeCode/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/CI-Node_Tests-1E293B?style=for-the-badge&logo=githubactions&logoColor=white" alt="CI Tests"></a>
+  <a href="https://jimmygodlight.github.io/KeepMore/"><img src="https://img.shields.io/badge/Live_demo-Open_KeepMore-0F7B6C?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Live demo"></a>
+  <a href="https://github.com/Jimmygodlight/KeepMore/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/CI-Node_Tests-1E293B?style=for-the-badge&logo=githubactions&logoColor=white" alt="CI Tests"></a>
 </p>
 
 <p align="center">
@@ -20,9 +20,9 @@
 
 ---
 
-## 🧠 What it does
+## 🧠 What KeepMore does
 
-A single-page money dashboard for Australians. Every slider updates every number, so you can test a pay rise, a new rent or a job loss before it happens. The controls stay pinned on the left (and collapse neatly on mobile) while four tabs (**Overview**, **Tax**, **Plan**, **News**) keep the results short and easy to scan.
+**KeepMore** is a local-first money, runway, and tax dashboard for Australians. Every slider updates every number, so you can test a pay rise, a new rent or a job loss before it happens. The controls stay pinned on the left (and collapse neatly on mobile) while four tabs (**Overview**, **Tax**, **Plan**, **News**) keep the results short and easy to scan.
 
 | You move | The tracker updates |
 | --- | --- |
@@ -84,7 +84,7 @@ Most budgeting tools treat income as one number. In Australia, what you keep dep
 | **Hosting** | GitHub Pages (static, offline-capable) |
 
 ```text
-VibeCode/
+KeepMore/
 ├── index.html                  page shell with strict CSP
 ├── package.json                zero-dependency test & dev server scripts
 ├── .github/workflows/ci.yml    automated CI checks on push & pull request
@@ -114,8 +114,8 @@ There is nothing to install or build.
 **Option 1: open the file directly**
 
 ```bash
-git clone https://github.com/Jimmygodlight/VibeCode.git
-cd VibeCode
+git clone https://github.com/Jimmygodlight/KeepMore.git
+cd KeepMore
 open index.html        # macOS (Windows: start index.html, Linux: xdg-open index.html)
 ```
 
@@ -135,9 +135,9 @@ npm test
 
 **Option 3: host it on GitHub Pages**
 
-1. Push the repository to GitHub (`Jimmygodlight/VibeCode`).
+1. Push the repository to GitHub (`Jimmygodlight/KeepMore`).
 2. Go to **Settings → Pages**, choose **Deploy from a branch**, then `main` and `/ (root)`.
-3. Your tracker goes live at [https://jimmygodlight.github.io/VibeCode/](https://jimmygodlight.github.io/VibeCode/) *(note: public GitHub Pages requires the repository to be public unless on GitHub Pro/Team/Enterprise)*.
+3. KeepMore goes live at [https://jimmygodlight.github.io/KeepMore/](https://jimmygodlight.github.io/KeepMore/) *(note: public GitHub Pages requires the repository to be public unless on GitHub Pro/Team/Enterprise)*.
 
 **Keeping it current**
 

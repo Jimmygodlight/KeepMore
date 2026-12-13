@@ -83,7 +83,7 @@ test('every local image, asset, and relative link in README.md exists and is non
   assert.ok(checkedLocal >= 8, `Expected at least 8 local README links/images, checked ${checkedLocal}`);
 });
 
-test('README.md links point to Jimmygodlight/VibeCode (no stale budget-runway-tracker repo URLs)', () => {
+test('README.md links point to Jimmygodlight/KeepMore (no stale repo URLs)', () => {
   const readme = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
   assert.ok(
     !readme.includes('jimmygodlight.github.io/budget-runway-tracker'),
@@ -94,11 +94,19 @@ test('README.md links point to Jimmygodlight/VibeCode (no stale budget-runway-tr
     'Found stale GitHub clone URL pointing to budget-runway-tracker'
   );
   assert.ok(
-    readme.includes('https://jimmygodlight.github.io/VibeCode/'),
-    'README should link to https://jimmygodlight.github.io/VibeCode/'
+    !readme.includes('Jimmygodlight/VibeCode'),
+    'Found stale GitHub URL pointing to VibeCode'
   );
   assert.ok(
-    readme.includes('https://github.com/Jimmygodlight/VibeCode.git'),
-    'README should include clone URL https://github.com/Jimmygodlight/VibeCode.git'
+    !readme.includes('jimmygodlight.github.io/VibeCode'),
+    'Found stale GitHub Pages URL pointing to VibeCode'
+  );
+  assert.ok(
+    readme.includes('https://jimmygodlight.github.io/KeepMore/'),
+    'README should link to https://jimmygodlight.github.io/KeepMore/'
+  );
+  assert.ok(
+    readme.includes('https://github.com/Jimmygodlight/KeepMore.git'),
+    'README should include clone URL https://github.com/Jimmygodlight/KeepMore.git'
   );
 });

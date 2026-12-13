@@ -260,7 +260,7 @@
       const url = URL.createObjectURL(blob);
       const a = root.document.createElement('a');
       a.href = url;
-      a.download = 'budget-runway-backup.json';
+      a.download = 'keepmore-backup.json';
       a.click();
       URL.revokeObjectURL(url);
       notify('Exported local backup JSON');
@@ -332,10 +332,10 @@
               )
             ),
             h('div', null,
-              h('h1', { className: 'brand-title' }, 'Budget & Runway Tracker'),
+              h('h1', { className: 'brand-title' }, 'KeepMore'),
               h('p', { className: 'brand-sub' },
                 h('span', { className: 'fy-chip' }, 'AU FY ' + tax.fy),
-                h('span', null, 'Local-first · Zero backend · Instant tax & runway math')
+                h('span', null, 'Know your runway · Keep more of your pay · Local-first')
               )
             )
           ),

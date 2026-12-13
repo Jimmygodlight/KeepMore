@@ -14,5 +14,5 @@
   <rect width="1280" height="144" rx="16" fill="url(#fGrad)"/>
   <rect x="240" y="26" width="800" height="2" rx="1" fill="url(#lineGrad)"/>
   <text x="640" y="74" text-anchor="middle" font-family="Manrope, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="24" font-weight="800" fill="#F8FAFC" letter-spacing="-0.4">Thanks for stopping by. Let’s build something practical.</text>
-  <text x="640" y="106" text-anchor="middle" font-family="Manrope, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="500" fill="#94A3B8">Budget &amp; Runway Tracker · Local-first Australian personal finance · MIT Licensed</text>
+  <text x="640" y="106" text-anchor="middle" font-family="Manrope, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="500" fill="#94A3B8">KeepMore · Local-first Australian budget, runway &amp; tax tracker · MIT Licensed</text>
 </svg>

@@ -54,5 +54,5 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(PORT, HOST, () => {
-  console.log(`Budget & Runway Tracker running at http://${HOST}:${PORT}`);
+  console.log(`KeepMore running at http://${HOST}:${PORT}`);
 });
