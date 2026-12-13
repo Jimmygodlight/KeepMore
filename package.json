@@ -1,0 +1,7 @@
+{
+  "name": "budget-runway-tracker",
+  "version": "1.0.0",
+  "description": "Budget and runway tracker for Australians with 2026-27 tax estimates.",
+  "license": "MIT",
+  "scripts": { "test": "node --test", "start": "python3 -m http.server 8000" }
+}
