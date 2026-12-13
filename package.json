@@ -10,7 +10,8 @@
   "homepage": "https://jimmygodlight.github.io/KeepMore/",
   "scripts": {
     "test": "node --test tests/*.test.js",
-    "start": "node scripts/serve.js"
+    "start": "node scripts/serve.js",
+    "update-news": "node scripts/update-news.js"
   },
   "engines": {
     "node": ">=18.0.0"

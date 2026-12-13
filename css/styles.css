@@ -1332,10 +1332,35 @@ table.data-table {
   gap: 12px;
 }
 
+.news-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
 .filter-row {
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
+}
+
+.news-footer {
+  margin-top: 2px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.news-link {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--brand-ink);
+  text-decoration: none;
+}
+
+.news-link:hover {
+  text-decoration: underline;
 }
 
 .news-grid {

@@ -970,20 +970,23 @@
         )
       ),
 
-      // Category Filter Bar
-      h('div', { className: 'filter-row', role: 'group', 'aria-label': 'Filter news by topic' },
-        categories.map(function (cat) {
-          return h('button', {
-            key: cat,
-            type: 'button',
-            className: 'preset-pill',
-            'aria-pressed': category === cat ? 'true' : 'false',
-            onClick: function () { setCategory(cat); }
-          }, cat);
-        })
+      // Category Filter Bar + Weekly Auto-Refresh Stamp
+      h('div', { className: 'news-toolbar' },
+        h('div', { className: 'filter-row', role: 'group', 'aria-label': 'Filter news by topic' },
+          categories.map(function (cat) {
+            return h('button', {
+              key: cat,
+              type: 'button',
+              className: 'preset-pill',
+              'aria-pressed': category === cat ? 'true' : 'false',
+              onClick: function () { setCategory(cat); }
+            }, cat);
+          })
+        ),
+        h('span', { className: 'tag tag-brand' }, 'Auto-updated weekly · ' + meta.asOf)
       ),
 
-      // News Cards with Live Personalised "Why it matters"
+      // News Cards with Live Personalised "Why it matters" & Verified Source Link
       h('section', { className: 'news-grid', 'aria-label': 'Australian money news briefing' },
         visible.map(function (item) {
           const tagCls = item.tone === 'alert' ? 'tag-danger' : (item.tone === 'warn' ? 'tag-warn' : (item.tone === 'positive' ? 'tag-brand' : 'tag-neutral'));
@@ -997,13 +1000,23 @@
             h('div', { className: 'why-matters' },
               h('strong', null, 'Why it matters for your budget'),
               item.whyItMatters(budget, budget.tax)
-            )
+            ),
+            item.url
+              ? h('div', { className: 'news-footer' },
+                  h('a', {
+                    className: 'news-link',
+                    href: item.url,
+                    target: '_blank',
+                    rel: 'noopener noreferrer'
+                  }, 'Read full article (' + item.source + ') ↗')
+                )
+              : null
           );
         })
       ),
 
       h('p', { className: 'card-subtitle' },
-        'Snapshot date: ' + meta.asOf + '. ' + meta.note
+        'Last refreshed: ' + meta.asOf + (meta.schedule ? ' (' + meta.schedule + '). ' : '. ') + meta.note
       )
     );
   }

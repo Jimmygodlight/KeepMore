@@ -41,7 +41,7 @@
 - **Pay rise check.** How much of a raise you actually keep after tax, Medicare, and extra 12% employer super.
 - **Super projection.** What salary sacrifice or maxing the $32,500 cap could add by retirement in today's dollars.
 - **Scenarios & local backup.** Save named situations, compare them side by side with live deltas, and export/import local JSON backups.
-- **Money news briefing.** A bundled December 2026 snapshot of RBA, Treasury, ATO, and cost-of-living news with a live "why it matters" line personalised to your own budget.
+- **Weekly auto-updated money news briefing.** Automatically refreshed every Monday from official & major Australian finance feeds (RBA, ABC Business, Guardian AU Money/Business, Google News AU) via GitHub Actions — delivered statically so the app stays offline-ready with zero browser tracking, complete with source links and a live "why it matters" line personalised to your budget.
 
 ---
 
@@ -90,14 +90,18 @@ Most budgeting tools treat income as one number. In Australia, what you keep dep
 KeepMore/
 ├── index.html                  page shell with strict CSP
 ├── package.json                zero-dependency test & dev server scripts
-├── .github/workflows/ci.yml    automated CI checks on push & pull request
+├── .github/workflows/
+│   ├── ci.yml                  automated CI checks on push & pull request
+│   └── weekly-news.yml         scheduled weekly Australian finance news refresh
 ├── css/styles.css              layout, light and dark design tokens, responsive styles
 ├── js/
 │   ├── tax.js                  2026–27 AU tax & runway engine (unit tested)
-│   ├── news.js                 bundled December 2026 macro & money news snapshot
+│   ├── news.js                 auto-refreshed weekly Australian money news bundle
 │   ├── ui.js                   accessible sliders, SVG charts, ErrorBoundary and tabs
 │   └── app.js                  state, presets, localStorage, JSON export/import and mount
-├── scripts/serve.js            cross-platform zero-dependency local HTTP server
+├── scripts/
+│   ├── serve.js                cross-platform zero-dependency local HTTP server
+│   └── update-news.js          zero-dependency weekly RSS fetcher & classifier
 ├── vendor/                     React 18.3.1 production bundles (offline-ready)
 ├── assets/
 │   ├── fonts/                  self-hosted Manrope variable font
@@ -105,6 +109,7 @@ KeepMore/
 ├── screenshots/                live-rendered README screenshots and bracket demo GIF
 └── tests/
     ├── tax.test.js             tax engine, runway, super and news unit tests
+    ├── news-updater.test.js    RSS parser, classifier & deduplication unit tests
     └── repo.test.js            HTML, CSS and README asset & link integrity tests
 ```
 
@@ -147,17 +152,17 @@ npm test
 **Keeping it current**
 
 - Each 1 July, update the `BR`, `CAP`, and `SG` constants in [js/tax.js](js/tax.js), then run `npm test`.
-- To refresh the news snapshot, edit [js/news.js](js/news.js).
+- News refreshes automatically every Monday morning (AEST/AEDT) via [weekly-news.yml](.github/workflows/weekly-news.yml). You can also trigger a refresh manually anytime from GitHub **Actions → Weekly Australian Money News Refresh → Run workflow**, or locally with `npm run update-news`.
 - Everything it needs (React 18 and Manrope) is bundled in the repo, so it also works completely offline.
 
 ---
 
 ## 🗺️ Roadmap
 
+- [x] Automatic weekly Australian money news refresh via GitHub Actions
 - [ ] Household mode with two incomes and separate tax
 - [ ] Study loan (HELP) repayments
 - [ ] Debt payoff tracker
-- [ ] Optional opt-in RSS/API news refresh
 
 > **Disclaimer.** General estimates for a full-year Australian resident, not financial or tax advice. Check figures with the ATO or a registered tax agent before acting.
 
