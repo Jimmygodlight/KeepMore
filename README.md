@@ -16,7 +16,10 @@
   <img src="https://img.shields.io/badge/License-MIT-F59E0B?style=flat-square" alt="MIT License">
 </p>
 
-<p align="center"><b>Drag a slider. See your runway, your tax bracket and your take-home pay change instantly.</b></p>
+<p align="center">
+  <b>👉 Try KeepMore live in your browser: <a href="https://jimmygodlight.github.io/KeepMore/">https://jimmygodlight.github.io/KeepMore/</a></b><br>
+  <sub>No sign-up, no install — 100% local in your browser. Drag a slider and watch your runway, tax bracket, and take-home pay update instantly.</sub>
+</p>
 
 ---
 
@@ -107,9 +110,11 @@ KeepMore/
 
 ---
 
-## 📦 How to install and run
+## 📦 How to try or run it
 
-There is nothing to install or build.
+**Try it live (zero install):** open **[https://jimmygodlight.github.io/KeepMore/](https://jimmygodlight.github.io/KeepMore/)** directly in any desktop or mobile browser.
+
+To run it locally instead, there is still nothing to install or build:
 
 **Option 1: open the file directly**
 
