@@ -1,7 +1,8 @@
 <p align="center"><img src="assets/banners/hero.svg" alt="Budget and Runway Tracker: know your runway, keep more of your pay" width="100%"></p>
 
 <p align="center">
-  <a href="https://jimmygodlight.github.io/budget-runway-tracker/"><img src="https://img.shields.io/badge/Live_demo-Open_the_tracker-0F7B6C?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Live demo"></a>
+  <a href="https://jimmygodlight.github.io/VibeCode/"><img src="https://img.shields.io/badge/Live_demo-Open_the_tracker-0F7B6C?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Live demo"></a>
+  <a href="https://github.com/Jimmygodlight/VibeCode/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/CI-Node_Tests-1E293B?style=for-the-badge&logo=githubactions&logoColor=white" alt="CI Tests"></a>
 </p>
 
 <p align="center">
@@ -9,6 +10,7 @@
   <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=111827" alt="JavaScript">
   <img src="https://img.shields.io/badge/HTML%2FCSS-E34F26?style=flat-square&logo=html5&logoColor=white" alt="HTML/CSS">
   <img src="https://img.shields.io/badge/AU_tax-2026--27-0F7B6C?style=flat-square" alt="Australian tax 2026-27">
+  <img src="https://img.shields.io/badge/WCAG_2.1-AA_audited-0F7B6C?style=flat-square" alt="WCAG 2.1 AA audited">
   <img src="https://img.shields.io/badge/Backend-none-4F46E5?style=flat-square" alt="Zero backend">
   <img src="https://img.shields.io/badge/Privacy-local--first-E11D48?style=flat-square" alt="Local-first">
   <img src="https://img.shields.io/badge/License-MIT-F59E0B?style=flat-square" alt="MIT License">
@@ -20,23 +22,23 @@
 
 ## 🧠 What it does
 
-A single-page money dashboard for Australians. Every slider updates every number, so you can test a pay rise, a new rent or a job loss before it happens. The controls stay pinned on the left while four tabs (Overview, Tax, Plan, News) keep the results short and easy to scan.
+A single-page money dashboard for Australians. Every slider updates every number, so you can test a pay rise, a new rent or a job loss before it happens. The controls stay pinned on the left (and collapse neatly on mobile) while four tabs (**Overview**, **Tax**, **Plan**, **News**) keep the results short and easy to scan.
 
 | You move | The tracker updates |
 | --- | --- |
-| **Gross salary** | take-home pay, tax bracket, surplus, runway and the projection chart |
-| **Salary sacrifice** | taxable income, tax saved, super cap headroom, retirement balance |
-| **Deductions and donations** | tax payable and the saving from each extra $1,000 |
-| **Rent, bills and spending** | surplus, savings rate, emergency-fund months |
+| **Gross salary** | take-home pay, tax bracket, surplus, runway and the 36-month projection chart |
+| **Salary sacrifice** | taxable income, tax saved (net of 15% super tax), $32,500 cap headroom, retirement balance |
+| **Deductions and donations** | tax payable and the exact saving from each extra $1,000 |
+| **Rent, bills and spending** | surplus, savings rate, emergency-fund months, and lean job-loss runway |
 
-- **Live runway.** How long your savings last if income continues, and if it stops today.
-- **Australian tax engine (2026-27).** Resident brackets (nil / 15% / 30% / 37% / 45%), 2% Medicare levy and the low income tax offset. It shows the rate your *next dollar* is taxed at and how far you are from the next bracket.
-- **Legal ways to pay less tax.** Salary sacrifice, deductions, 30 June timing and more, each with an estimated saving from your own numbers. A separate guide flags **grey areas** with risk labels, and says plainly what is illegal.
-- **Where your pay goes.** Tax, super, every expense group and what is left to save, plus an emergency-fund meter.
-- **Pay rise check.** How much of a raise you actually keep after tax.
-- **Super projection.** What salary sacrifice could add by retirement.
-- **Scenarios.** Save named situations and compare them side by side.
-- **Money news briefing.** A saved snapshot of RBA, budget and market news with a "why it matters" line for your budget.
+- **Live runway.** How long your savings last if income continues, and if it stops today (both full spend and lean essentials-only spend), with savings interest APY compounding.
+- **Australian tax engine (2026–27).** Resident brackets (nil / 15% / 30% / 37% / 45%), 2% Medicare levy with low-income phase-in, optional Medicare Levy Surcharge (MLS) above $105,000, and the Low Income Tax Offset (LITO). Shows the exact rate your *next dollar* is taxed at and how far you are from the next bracket.
+- **Legal ways to pay less tax.** Salary sacrifice, deductions, DGR donations, 30 June timing, carry-forward super caps, MLS cover check, and offset/interest drag — each estimated live from your own numbers. A separate guide flags **grey areas** with risk labels, and states plainly what is illegal.
+- **Where your pay goes.** Tax, salary sacrifice, every expense group, and what is left to save, plus an emergency-fund meter.
+- **Pay rise check.** How much of a raise you actually keep after tax, Medicare, and extra 12% employer super.
+- **Super projection.** What salary sacrifice or maxing the $32,500 cap could add by retirement in today's dollars.
+- **Scenarios & local backup.** Save named situations, compare them side by side with live deltas, and export/import local JSON backups.
+- **Money news briefing.** A bundled December 2026 snapshot of RBA, Treasury, ATO, and cost-of-living news with a live "why it matters" line personalised to your own budget.
 
 ---
 
@@ -44,28 +46,28 @@ A single-page money dashboard for Australians. Every slider updates every number
 
 Most budgeting tools treat income as one number. In Australia, what you keep depends on which bracket your next dollar lands in, and on whether you have used the legal levers already available to you, like super. Runway is the number that matters when conditions tighten: as of December 2026 the RBA cash rate sits at 4.85% after five rises this year, and Treasury forecasts unemployment of 5%.
 
-**Design principles**
+**Production & design principles**
 
-- **Transparent.** The tax rates live in one readable file, `js/tax.js`, so every figure can be traced and updated each financial year.
-- **Local-first.** No accounts, no servers, no tracking. Your numbers are stored only in your browser.
-- **Honest about limits.** It is an estimate, not tax advice, and it does not coach anyone toward evasion.
-- **Verifiable.** Tax maths is covered by unit tests, and the interface was checked with browser tests (Playwright) and an accessibility audit (axe-core) in light and dark mode.
+- **Transparent.** The tax rates live in one readable, zero-dependency file, [js/tax.js](js/tax.js), so every figure can be traced and updated each financial year.
+- **Local-first & hardened.** No accounts, no servers, no tracking, strict Content Security Policy (`connect-src 'none'`), schema-validated `localStorage` with a React `ErrorBoundary`, and local JSON export/import.
+- **Honest about limits.** It is an estimate, not tax advice, and it never coaches anyone toward evasion.
+- **Verifiable.** Tax maths and README/asset integrity are covered by automated tests ([tests/tax.test.js](tests/tax.test.js), [tests/repo.test.js](tests/repo.test.js)) via `npm test` and [GitHub Actions CI](.github/workflows/ci.yml), and the live interface passes Playwright checks and an `axe-core` WCAG 2.1 AA audit with 0 violations in light and dark mode.
 
 ---
 
-## 📸 Demo screenshots or GIFs
+## 📸 Demo screenshots and GIF
 
 <p align="center"><img src="screenshots/bracket-demo.gif" alt="Dragging the salary slider and watching the tax bracket and rate update" width="86%"></p>
-<p align="center"><sub>Dragging the salary slider from $3,000 to $17,000 a month. The tax bracket and the rate on your next dollar update live.</sub></p>
+<p align="center"><sub>Dragging the salary slider from $3,000 to $17,000 a month. The tax bracket, slice bars, and rate on your next dollar update live.</sub></p>
 
 <table>
   <tr>
-    <td width="50%"><img src="screenshots/dashboard.png" alt="Dashboard with sliders, runway headline and projection chart"><br><sub><b>Dashboard.</b> Runway headline, key numbers and the savings projection.</sub></td>
-    <td width="50%"><img src="screenshots/tax.png" alt="Tax section with marginal rate, bracket table and legal tax-saving ideas"><br><sub><b>Tax and savings ideas.</b> Bracket breakdown and estimated savings.</sub></td>
+    <td width="50%"><img src="screenshots/dashboard.png" alt="Dashboard with sliders, runway headline and projection chart"><br><sub><b>Dashboard.</b> Runway headline, key numbers and the 36-month savings projection.</sub></td>
+    <td width="50%"><img src="screenshots/tax.png" alt="Tax section with marginal rate, bracket table and legal tax-saving ideas"><br><sub><b>Tax and savings ideas.</b> FY 2026–27 bracket breakdown and estimated savings.</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="screenshots/dashboard-dark.png" alt="Dashboard in dark mode"><br><sub><b>Dark mode.</b> Follows your device setting.</sub></td>
-    <td width="50%"><img src="screenshots/mobile.png" alt="Mobile layout" width="45%"><br><sub><b>Mobile.</b> Single column, no sideways scrolling.</sub></td>
+    <td width="50%"><img src="screenshots/dashboard-dark.png" alt="Dashboard in dark mode"><br><sub><b>Dark mode.</b> Follows your device setting or manual theme switcher.</sub></td>
+    <td width="50%"><img src="screenshots/mobile.png" alt="Mobile layout" width="48%"><br><sub><b>Mobile.</b> Single column, collapsible slider drawer, zero sideways scrolling.</sub></td>
   </tr>
 </table>
 
@@ -75,59 +77,73 @@ Most budgeting tools treat income as one number. In Australia, what you keep dep
 
 | Category | Stack |
 | --- | --- |
-| **Front end** | React 18 (bundled locally, no build step), vanilla CSS with light and dark design tokens, inline SVG charts, self-hosted Manrope font |
-| **Data and storage** | Browser `localStorage` for settings and scenarios. No database, no API |
-| **Tax logic** | Plain JavaScript functions: marginal brackets, Medicare levy, low income tax offset, super caps |
-| **Quality** | Unit tests for the tax engine (`npm test`), Playwright browser checks, axe-core accessibility audit, responsive checks |
-| **Hosting** | GitHub Pages (static) |
+| **Front end** | React 18 (bundled locally, zero build step), vanilla CSS with light/dark design tokens, interactive inline SVG charts, self-hosted Manrope variable font |
+| **Data & privacy** | Browser `localStorage` (schema-sanitised) for settings and scenarios, JSON export/import, strict CSP (`connect-src 'none'`). No database, no API |
+| **Tax logic** | Pure JavaScript module ([js/tax.js](js/tax.js)): marginal brackets, Medicare levy + low-income shading, MLS, LITO, 12% SG, $32,500 super cap |
+| **Quality & CI** | Node built-in test runner (`npm test`), repo/link integrity tests, GitHub Actions CI, Playwright E2E checks, `axe-core` WCAG 2.1 AA accessibility audit |
+| **Hosting** | GitHub Pages (static, offline-capable) |
 
 ```text
-budget-runway-tracker/
-├── index.html           page shell
-├── css/styles.css       layout, light and dark themes
+VibeCode/
+├── index.html                  page shell with strict CSP
+├── package.json                zero-dependency test & dev server scripts
+├── .github/workflows/ci.yml    automated CI checks on push & pull request
+├── css/styles.css              layout, light and dark design tokens, responsive styles
 ├── js/
-│   ├── tax.js           2026-27 tax engine (unit tested)
-│   ├── news.js          saved news snapshot
-│   ├── ui.js            sliders, chart and panels
-│   └── app.js           state, tabs and render
-├── vendor/              React 18, bundled locally
-├── assets/              fonts and README banners
-├── screenshots/         README images and GIF
-└── tests/tax.test.js    tax engine unit tests
+│   ├── tax.js                  2026–27 AU tax & runway engine (unit tested)
+│   ├── news.js                 bundled December 2026 macro & money news snapshot
+│   ├── ui.js                   accessible sliders, SVG charts, ErrorBoundary and tabs
+│   └── app.js                  state, presets, localStorage, JSON export/import and mount
+├── scripts/serve.js            cross-platform zero-dependency local HTTP server
+├── vendor/                     React 18.3.1 production bundles (offline-ready)
+├── assets/
+│   ├── fonts/                  self-hosted Manrope variable font
+│   └── banners/                README hero and footer SVGs
+├── screenshots/                live-rendered README screenshots and bracket demo GIF
+└── tests/
+    ├── tax.test.js             tax engine, runway, super and news unit tests
+    └── repo.test.js            HTML, CSS and README asset & link integrity tests
 ```
 
 ---
 
-## 📦 How to install/run
+## 📦 How to install and run
 
 There is nothing to install or build.
 
-**Option 1: open the file**
+**Option 1: open the file directly**
 
 ```bash
-git clone https://github.com/Jimmygodlight/budget-runway-tracker.git
-cd budget-runway-tracker
-open index.html        # macOS. On Windows: start index.html
+git clone https://github.com/Jimmygodlight/VibeCode.git
+cd VibeCode
+open index.html        # macOS (Windows: start index.html, Linux: xdg-open index.html)
 ```
 
 **Option 2: serve it locally**
 
 ```bash
-python3 -m http.server 8000
-# then visit http://localhost:8000
+npm start
+# or: python3 -m http.server 8000
+# then visit http://127.0.0.1:8000
+```
+
+**Run tests**
+
+```bash
+npm test
 ```
 
 **Option 3: host it on GitHub Pages**
 
-1. Push the repository to GitHub.
-2. Go to **Settings, Pages**, choose **Deploy from a branch**, then `main` and `/ (root)`.
-3. Your tracker goes live at `https://<username>.github.io/<repo>/`.
+1. Push the repository to GitHub (`Jimmygodlight/VibeCode`).
+2. Go to **Settings → Pages**, choose **Deploy from a branch**, then `main` and `/ (root)`.
+3. Your tracker goes live at [https://jimmygodlight.github.io/VibeCode/](https://jimmygodlight.github.io/VibeCode/) *(note: public GitHub Pages requires the repository to be public unless on GitHub Pro/Team/Enterprise)*.
 
 **Keeping it current**
 
-- Each 1 July, update the `BR`, `CAP` and `SG` constants in `js/tax.js`, then run `npm test`.
-- To refresh the news snapshot, edit `js/news.js`.
-- Everything it needs (React and the font) is included in the repo, so it also works offline.
+- Each 1 July, update the `BR`, `CAP`, and `SG` constants in [js/tax.js](js/tax.js), then run `npm test`.
+- To refresh the news snapshot, edit [js/news.js](js/news.js).
+- Everything it needs (React 18 and Manrope) is bundled in the repo, so it also works completely offline.
 
 ---
 
@@ -136,7 +152,7 @@ python3 -m http.server 8000
 - [ ] Household mode with two incomes and separate tax
 - [ ] Study loan (HELP) repayments
 - [ ] Debt payoff tracker
-- [ ] Automatic daily news refresh
+- [ ] Optional opt-in RSS/API news refresh
 
 > **Disclaimer.** General estimates for a full-year Australian resident, not financial or tax advice. Check figures with the ATO or a registered tax agent before acting.
 

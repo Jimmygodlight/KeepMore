@@ -1,7 +1,18 @@
 {
   "name": "budget-runway-tracker",
-  "version": "1.0.0",
-  "description": "Budget and runway tracker for Australians with 2026-27 tax estimates.",
+  "version": "2.0.0",
+  "description": "Local-first Australian budget, runway, and 2026–27 tax tracker.",
   "license": "MIT",
-  "scripts": { "test": "node --test", "start": "python3 -m http.server 8000" }
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Jimmygodlight/VibeCode.git"
+  },
+  "homepage": "https://jimmygodlight.github.io/VibeCode/",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "start": "node scripts/serve.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
 }
