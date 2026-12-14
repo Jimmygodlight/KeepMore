@@ -5,7 +5,7 @@
  * running scripts/update-news.js, then committed as a static offline bundle so end users
  * get fresh Australian finance news with zero runtime API calls and zero tracking.
  *
- * Last automated refresh: 2026-12-13T07:22:57.662Z
+ * Last automated refresh: 2026-12-14T10:00:04.335Z
  */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) {
@@ -17,8 +17,8 @@
   'use strict';
 
   const SNAPSHOT_META = Object.freeze({
-    "asOf": "13 December 2026",
-    "lastUpdatedIso": "2026-12-13T07:22:57.662Z",
+    "asOf": "14 December 2026",
+    "lastUpdatedIso": "2026-12-14T10:00:04.335Z",
     "schedule": "Auto-updated every Monday via GitHub Actions",
     "rbaCashRate": 4.85,
     "rbaHikesThisYear": 5,
@@ -86,7 +86,17 @@
 
   const RAW_ITEMS = [
     {
-        "id": "low-income-aussies-to-retire-with-extra-49-000-1",
+        "id": "super-reforms-feature-in-46m-myefo-funding-1",
+        "date": "14 Dec 2026",
+        "category": "Tax & Policy",
+        "tone": "positive",
+        "headline": "Super reforms feature in $46m MYEFO funding",
+        "source": "Super Review",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1LZUp2SWk3SC1meVE3RThoX1l5TGFlTExEZWZILWZCNVhTYzBRYkF1MWFHaDltSHZRQnhHMHJLTDdUU0VtUjBCeXdQS0Y5TVo5ajdNeHVZTTRtY1RGTjB3OXNfVXI3Y1FsZkUyQndHLVZ6T01UX3VxZElENGlOVm8?oc=5",
+        "summary": "Latest Australian finance coverage from Super Review. Click \"Read source\" for the full report and check the personalised budget impact below."
+    },
+    {
+        "id": "low-income-aussies-to-retire-with-extra-49-000-2",
         "date": "13 Dec 2026",
         "category": "Super",
         "tone": "positive",
@@ -96,24 +106,14 @@
         "summary": "Latest Australian finance coverage from Yahoo Finance Australia. Click \"Read source\" for the full report and check the personalised budget impact below."
     },
     {
-        "id": "myefo-was-long-on-politics-and-short-on-steps--2",
-        "date": "11 Dec 2026",
-        "category": "Tax & Policy",
-        "tone": "positive",
-        "headline": "Myefo was long on politics and short on steps to repair the budget. A gas tax would be a good place to start | Tom McIlroy",
-        "source": "Guardian Australia Business",
-        "url": "https://www.theguardian.com/australia-news/commentisfree/2026/dec/12/mid-year-budget-myefo-jim-chalmers-albanese-labor-budget-cost-of-living-inflation-savings-tax",
-        "summary": "Jim Chalmers’ mid-year budget is unlikely to move the needle on inflation anytime soon as economists and MPs point to ‘obvious and easy’ savings that were missed Sign up for Guardian Australia’s Politics, really newsletter here Jim…"
-    },
-    {
-        "id": "the-missing-link-that-led-to-400pc-hikes-in-ho-3",
-        "date": "10 Dec 2026",
+        "id": "woolworths-hit-by-supply-shortages-as-reward-p-3",
+        "date": "12 Dec 2026",
         "category": "Cost of Living",
         "tone": "neutral",
-        "headline": "The 'missing link' that led to 400pc hikes in home insurance premiums",
+        "headline": "Woolworths hit by supply shortages as reward points return, pork deliveries slashed",
         "source": "ABC News Business",
-        "url": "https://www.abc.net.au/news/2026-12-11/insurance-charleville-flood-mapping-suncorp-premiums/107484586",
-        "summary": "Suncorp has pledged to lower home insurance premiums by $1,500 in one western Queensland town in a partnership with the local council and state government."
+        "url": "https://www.abc.net.au/news/2026-12-12/woolworths-hack-impacts-supply-everyday-rewards-points-back/107492774",
+        "summary": "Customers looking for some types of groceries are faced with empty shelves, with stores across Victoria, Queensland, South Australia and the Northern Territory particularly affected."
     },
     {
         "id": "the-rba-s-road-to-relief-what-s-next-for-inter-4",
