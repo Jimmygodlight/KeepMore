@@ -441,12 +441,8 @@ body {
   align-items: start;
 }
 
-/* Sticky Left Sidebar Controls */
+/* Left Sidebar Controls (natural single-page flow — no nested scroll trap) */
 .sidebar {
-  position: sticky;
-  top: 74px;
-  max-height: calc(100vh - 90px);
-  overflow-y: auto;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
@@ -455,7 +451,6 @@ body {
   display: flex;
   flex-direction: column;
   gap: 18px;
-  scrollbar-width: thin;
 }
 
 .sidebar-section {
@@ -1478,7 +1473,7 @@ table.data-table {
   }
 }
 
-/* Mobile Controls Toggle (hidden on desktop where sidebar is pinned) */
+/* Mobile Controls Toggle (hidden on desktop where sidebar sits beside main panel) */
 .mobile-controls-toggle {
   display: none;
   width: 100%;
@@ -1512,10 +1507,6 @@ table.data-table {
   }
   .mobile-controls-toggle {
     display: flex;
-  }
-  .sidebar {
-    position: static;
-    max-height: none;
   }
   .sidebar.mobile-collapsed {
     display: none;

@@ -25,7 +25,7 @@
 
 ## 🧠 What KeepMore does
 
-**KeepMore** is a local-first money, runway, and tax dashboard for Australians. Every slider updates every number, so you can test a pay rise, a new rent or a job loss before it happens. The controls stay pinned on the left (and collapse neatly on mobile) while four tabs (**Overview**, **Tax**, **Plan**, **News**) keep the results short and easy to scan.
+**KeepMore** is a local-first money, runway, and tax dashboard for Australians. Every slider updates every number, so you can test a pay rise, a new rent or a job loss before it happens. The controls sit cleanly on the left in a single unified page scroll (and collapse neatly on mobile) while four tabs (**Overview**, **Tax**, **Plan**, **News**) keep the results short and easy to scan.
 
 | You move | The tracker updates |
 | --- | --- |
